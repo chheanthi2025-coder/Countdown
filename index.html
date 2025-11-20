@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Display + Countdown</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+        background-color: #f0f0f0;
+      }
+      #clock,
+      #countdown {
+        font-size: 36px;
+        font-weight: bold;
+        color: #333;
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Current Time</h1>
+    <p id="clock">00:00:00</p>
+
+    <h1>Countdown to Target Date</h1>
+    <p id="countdown">Loading...</p>
+
+    <script>
+      // --- Current Time Clock ---
+      function updateClock() {
+        const now = new Date();
+        let hours = now.getHours();
+        let minutes = now.getMinutes();
+        let seconds = now.getSeconds();
+
+        hours = hours < 10 ? "0" + hours : hours;
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+        document.getElementById("clock").textContent =
+          hours + ":" + minutes + ":" + seconds;
+      }
+
+      setInterval(updateClock, 1000);
+      updateClock(); // initial call
+
+      // --- Countdown Timer ---
+      // Set your target date and time here
+      const targetDate = new Date("2025-12-31T23:59:59").getTime();
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance < 0) {
+          document.getElementById("countdown").textContent =
+            "Countdown Finished!";
+          clearInterval(countdownInterval);
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").textContent =
+          days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+      }
+
+      const countdownInterval = setInterval(updateCountdown, 1000);
+      updateCountdown(); // initial call
+    </script>
+  </body>
+</html>
